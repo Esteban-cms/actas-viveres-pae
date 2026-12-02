@@ -122,6 +122,8 @@ if(!o.emp1){const B=(id,u)=>{const p=o.prods.find(x=>x.id==id);if(p){p.u=u||'Bol
 ['ajo','cerdo','res','cebolla','frijol','pmaduro','pverde','tomate','zanahoria','f1','f2','f4','pina','banano'].forEach(id=>B(id));
 ['f3','f5'].forEach(id=>{const p=o.prods.find(x=>x.id==id);if(p){p.u='Unidad';p.ur=true;p.e=150;p.es=0;p.us=''}});
 o.emp1=1}
+if(!o.emp3){if(!o.prods.some(x=>x.id=='qray')){const q=o.prods.find(x=>x.id=='qmoz'),gp=Array(20).fill(0),gs=Array(20).fill(0);gp[13]=20;gs[13]=20;if(q){q.gp[13]=Math.max(0,num(q.gp[13])-20);q.gs[13]=Math.max(0,num(q.gs[13])-20)}
+o.prods.splice(q?o.prods.indexOf(q)+1:o.prods.length,0,{id:'qray',n:'QUESO MOZZARELLA RAYADO',u:'Pqt/250gr',e:250,d:false,pc:true,es:0,us:'',ur:false,sr:false,gp,gs})}o.emp3=1}
 if(!o.emp2){['ajo','cerdo','res','cebolla','frijol','pmaduro','pverde','tomate','zanahoria','f1','f2','f4','pina','banano'].forEach(id=>{const p=o.prods.find(x=>x.id==id);if(p)p.sr=true});o.emp2=1}
 {const h=o.prods.find(x=>x.id=='cebhuevo'),c=o.prods.find(x=>x.id=='cebolla');if(h){if(c)for(let j=0;j<20;j++){c.gp[j]=num(c.gp[j])+num(h.gp[j]);c.gs[j]=num(c.gs[j])+num(h.gs[j])}o.prods.splice(o.prods.indexOf(h),1)}}
 if(!Array.isArray(o.sedes))o.sedes=D.sedes;o.sedes.forEach(s=>{s.cp=num(s.cp);s.cs=num(s.cs);s.mg=!!s.mg;if(!Array.isArray(s.g)||s.g.length!=14)s.g=Array(14).fill(0);s.n=s.n||'';s.dane=s.dane||''});o.v=27;return o}
@@ -374,4 +376,3 @@ dl(new Blob(['\ufeff'+rows.map(r=>r.map(v=>String(v).startsWith('="')?v:q(v)).jo
 init();
 if(MIGR){save();toast('Se trajeron la entrega y las sedes de la versión anterior. Reparta los cupos de secundaria.')}
 </script></body></html>
-
